@@ -1,0 +1,11 @@
+<div class="passage-card passage-card--links">
+    {% if title %}<div class="passage-card-title">{{ title }}</div>{% endif %}
+    <ul>
+        {% for item in items %}
+            <li>
+                <a href="{{ this.safeUrl(item.url) }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                {% if item.description %}<small>{{ item.description }}</small>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>

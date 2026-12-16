@@ -1,0 +1,19 @@
+<div class="passage-card passage-card--sea">
+    {% if error %}
+        <div class="passage-error">Sea state unavailable: {{ error }}</div>
+    {% else %}
+        <div class="passage-card-head">
+            <div>
+                <div class="passage-label">Sea state</div>
+                <div class="passage-card-title">{{ placeName ?: (latitude|number_format(2) ~ ', ' ~ longitude|number_format(2)) }}</div>
+            </div>
+            {% if this.beaufort is not null %}<div class="passage-digits passage-digits--big">F{{ this.beaufort }}</div>{% endif %}
+        </div>
+        <div class="passage-sea-grid">
+            <div><div class="passage-digits">{{ windSpeed is not null ? windSpeed|number_format(0) ~ ' kn' : '—' }}</div><small>Wind {{ this.compass(windDirection) }}{% if windGusts is not null %} · gusts {{ windGusts|number_format(0) }}{% endif %}</small></div>
+            <div><div class="passage-digits">{{ waveHeight is not null ? waveHeight|number_format(1) ~ ' m' : '—' }}</div><small>Waves {{ this.compass(waveDirection) }}{% if wavePeriod is not null %} · {{ wavePeriod|number_format(0) }}s{% endif %}</small></div>
+            <div><div class="passage-digits">{{ swellHeight is not null ? swellHeight|number_format(1) ~ ' m' : '—' }}</div><small>Swell {{ this.compass(swellDirection) }}{% if swellPeriod is not null %} · {{ swellPeriod|number_format(0) }}s{% endif %}</small></div>
+        </div>
+        <div class="passage-card-foot"><span>{{ this.verdict }}</span>{% if seaTemperature is not null %}<span>{{ seaTemperature|number_format(0) }}°C</span>{% endif %}</div>
+    {% endif %}
+</div>

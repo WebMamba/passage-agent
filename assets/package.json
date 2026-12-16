@@ -1,0 +1,23 @@
+{
+    "name": "@webmamba/passage-agent",
+    "description": "Passage Agent's zone: the chart plotter beside the chat, and its frontend tools.",
+    "license": "MIT",
+    "private": true,
+    "type": "module",
+    "peerDependencies": {
+        "@hotwired/stimulus": "^3.0.0",
+        "@symfony/ux-live-component": "^2.0"
+    },
+    "symfony": {
+        "controllers": {
+            "passage": {
+                "main": "src/passage_controller.js",
+                "fetch": "eager",
+                "enabled": true
+            }
+        },
+        "importmap": {
+            "@hotwired/stimulus": "^3.0.0"
+        }
+    }
+}

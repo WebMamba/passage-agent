@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace WebMamba\PassageAgent\Tool;
+
+use Symfony\AI\Agent\Toolbox\Attribute\AsTool;
+use WebMamba\PassageAgent\Passage\PassagePlan;
+
+#[AsTool(
+    name: 'add_waypoint',
+    description: <<<'TXT'
+Add a waypoint to the passage plan the user sees next to the chat. Distances and days
+at sea between waypoints are computed for you. Use one call per waypoint, in sailing order.
+TXT,
+)]
+final readonly class AddWaypoint
+{
+    /**
+     * @param string   $name      Short name (e.g. "Hiva Oa, Marquesas").
+     * @param float    $latitude  latitude in decimal degrees, WGS84 (south is negative)
+     * @param float    $longitude longitude in decimal degrees, WGS84 (west is negative)
+     * @param string   $note      Optional one-line tip (e.g. "Clear in at Atuona").
+     * @param int|null $position  optional 0-based position to insert at; appended when omitted
+     */
+    public function __invoke(string $name, float $latitude, float $longitude, PassagePlan $plan, string $note = '', ?int $position = null): string
+    {
+        $plan->add($name, $latitude, $longitude, $note, $position);
+
+        return \sprintf('Added waypoint "%s" to the passage plan.', $name);
+    }
+}

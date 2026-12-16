@@ -1,0 +1,77 @@
+{# The chart plotter. Its only input is the shared state `plan`; the instruments are read
+   from the boat on every render. #}
+{% set boat = this.boat %}
+{% set next = this.next %}
+{% set legs = this.legs %}
+<section {{ attributes.defaults({class: 'passage-plotter'}) }}>
+    <div class="passage-instruments">
+        <div class="passage-panel passage-course">
+            <svg viewBox="0 0 200 200" class="passage-compass" aria-hidden="true">
+                <circle cx="100" cy="100" r="96" class="passage-compass-face"/>
+                <g transform="rotate({{ -boat.headingDegrees }} 100 100)">
+                    {% for d in range(0, 330, 30) %}
+                        <line x1="100" y1="8" x2="100" y2="22" transform="rotate({{ d }} 100 100)" class="passage-compass-tick"/>
+                    {% endfor %}
+                    {% for d, label in {0: 'N', 90: 'E', 180: 'S', 270: 'W'} %}
+                        <text x="100" y="40" transform="rotate({{ d }} 100 100)" text-anchor="middle" class="passage-compass-label">{{ label }}</text>
+                    {% endfor %}
+                    {% if next %}
+                        <polygon points="91,1 109,1 100,16" transform="rotate({{ next.bearingDegrees }} 100 100)" class="passage-compass-bug"/>
+                    {% endif %}
+                </g>
+                <polygon points="100,26 94,46 106,46" class="passage-compass-bow"/>
+            </svg>
+            <div>
+                <div class="passage-label">Course to steer</div>
+                {% if next %}
+                    <div class="passage-digits passage-digits--big">{{ '%03d'|format(next.bearingDegrees) }}°</div>
+                    <div class="passage-next">→ {{ next.name }}</div>
+                    <div class="passage-digits">{{ next.distanceNm|number_format }} nm · {{ next.days }} days</div>
+                    {% set correction = next.correctionFrom(boat.headingDegrees) %}
+                    <div class="passage-correction">
+                        {% if correction|abs < 3 %}✓ On course
+                        {% elseif correction < 0 %}◀ {{ -correction }}° to port
+                        {% else %}{{ correction }}° to starboard ▶{% endif %}
+                    </div>
+                {% else %}
+                    <div class="passage-digits passage-digits--big passage-muted">---°</div>
+                    <div class="passage-muted">No route yet: ask for a passage plan.</div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="passage-gauges">
+            <div class="passage-panel"><div class="passage-label">COG · heading</div><div class="passage-digits">{{ '%03d'|format(boat.headingDegrees) }}°</div></div>
+            <div class="passage-panel"><div class="passage-label">SOG · speed</div><div class="passage-digits">{{ boat.speedKnots|number_format(1) }} kn</div></div>
+            {% set twa = this.trueWindAngle %}
+            <div class="passage-panel"><div class="passage-label">TWS · wind</div><div class="passage-digits">{{ boat.windSpeedKnots|number_format(1) }} kn</div><div class="passage-muted">TWA {{ twa|abs }}° {{ twa < 0 ? 'port' : 'stbd' }}</div></div>
+            <div class="passage-panel"><div class="passage-label">GPS · position</div><div class="passage-digits">{{ this.formatCoordinate(boat.position.latitude, 'N', 'S') }}<br>{{ this.formatCoordinate(boat.position.longitude, 'E', 'W') }}</div></div>
+        </div>
+    </div>
+
+    <div class="passage-panel passage-chart">
+        {{ ux_map(this.chart, {id: 'passage-chart', style: 'height: 100%; width: 100%;'}) }}
+    </div>
+
+    <div class="passage-panel passage-waypoints">
+        <h2 class="passage-label">Passage plan</h2>
+        <ol>
+            {% for waypoint in this.waypoints %}
+                <li class="passage-waypoint{{ next and next.name == waypoint.name ? ' passage-waypoint--next' }}">
+                    <span class="passage-waypoint-index">{{ loop.index }}</span>
+                    <span class="passage-waypoint-name">{{ waypoint.name }}{% if waypoint.note ?? '' %}<small>{{ waypoint.note }}</small>{% endif %}</span>
+                    <button type="button" title="Remove {{ waypoint.name }}"
+                            data-action="webmamba--passage-agent--passage#remove"
+                            data-webmamba--passage-agent--passage-index-param="{{ loop.index0 }}">✕</button>
+                    {% if legs[loop.index0] is defined %}
+                        <span class="passage-leg">{{ legs[loop.index0].nm|number_format }} nm · {{ legs[loop.index0].days }} days</span>
+                    {% endif %}
+                </li>
+            {% else %}
+                <p class="passage-muted">The plan is empty.</p>
+            {% endfor %}
+        </ol>
+        {% if legs is not empty %}
+            <div class="passage-total">Total <span class="passage-digits">{{ this.totalNm|number_format }} nm · {{ this.totalDays }} days</span></div>
+        {% endif %}
+    </div>
+</section>

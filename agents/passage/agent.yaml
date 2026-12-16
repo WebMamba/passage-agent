@@ -1,0 +1,10 @@
+slug: passage
+name: Passage Agent
+description: Your navigator for an ocean crossing, from Panama to Tahiti.
+tools: [add_waypoint, remove_waypoint, predict_position, get_forecast, reserve_mooring, set_theme]
+components: ['PassageAgent:Map', 'PassageAgent:SeaState', 'PassageAgent:LinkList']
+state:
+    plan: WebMamba\PassageAgent\Passage\PassagePlan
+    theme: WebMamba\PassageAgent\Theme
+template: '@PassageAgent/zone.html.twig'
+frontend: '@webmamba/passage-agent/frontend_tools.js'
