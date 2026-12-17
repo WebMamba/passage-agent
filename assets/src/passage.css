@@ -7,9 +7,6 @@
     --passage-line: color-mix(in srgb, var(--passage-ink) 14%, transparent);
     --passage-accent: #ea580c;
     --passage-bow: #0ea5e9;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
-    gap: 16px;
     height: 100%;
     min-height: 0;
     color: var(--passage-ink);
@@ -17,9 +14,7 @@
 .passage--dark { --passage-ink: #e2e8f0; --passage-muted: #94a3b8; background: #020617; }
 .passage--night { --passage-ink: #f87171; --passage-muted: #b91c1c; --passage-accent: #ef4444; --passage-bow: #ef4444; background: #0a0000; }
 .passage--night .passage-chart, .passage--night .passage-card--map { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(.45); }
-.passage-side { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; container-type: inline-size; }
-@media (max-width: 1000px) { .passage { grid-template-columns: 1fr; height: auto; } }
-.passage-chat { min-height: 0; overflow-y: auto; }
+.passage-side { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow-y: auto; container-type: inline-size; }
 .passage-plotter { display: flex; flex-direction: column; gap: 12px; }
 .passage-panel { background: var(--passage-panel); border: 1px solid var(--passage-line); border-radius: 12px; padding: 12px; }
 .passage-instruments { display: grid; grid-template-columns: 1fr; gap: 12px; }

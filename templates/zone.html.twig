@@ -1,12 +1,9 @@
-{# Passage Agent's zone: the chart plotter beside the chat, lit by the theme state. #}
+{# Passage Agent's zone: the chart plotter over the whole zone, lit by the theme state; the cockpit floats the chat over it. #}
 <link rel="stylesheet" href="{{ asset('@webmamba/passage-agent/passage.css') }}">
 <div class="passage passage--{{ states.theme.name }}"
      {{ stimulus_controller('@webmamba/passage-agent/passage', { state: state })
         |stimulus_action('@webmamba/passage-agent/passage', 'follow', 'ag-ui:state-changed@document') }}>
     <div class="passage-side">
         {{ component('PassageAgent:Plan', { plan: state.plan, 'data-webmamba--passage-agent--passage-target': 'plan' }) }}
-    </div>
-    <div class="passage-chat">
-        {{ component('Crew:Chat', { agent: agent, conversation: conversation }) }}
     </div>
 </div>

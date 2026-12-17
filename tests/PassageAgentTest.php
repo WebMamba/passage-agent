@@ -43,7 +43,7 @@ final class PassageAgentTest extends WebTestCase
     {
         $this->client = static::createClient();
         $this->client->disableReboot();
-        (new CommandTester((new Application(self::$kernel ?? throw new \LogicException('No kernel.')))->find('crew:conversations:setup')))->execute([]);
+        (new CommandTester((new Application(self::$kernel ?? throw new \LogicException('No kernel.')))->find('crew:setup')))->execute([]);
         $store = self::getContainer()->get(MessageStoreInterface::class);
         self::assertInstanceOf(ManagedMessageStoreInterface::class, $store);
         ScriptedPlatform::$rounds = [];
@@ -111,13 +111,14 @@ final class PassageAgentTest extends WebTestCase
         self::assertStringNotContainsString('night', (string) $page->filter('body')->attr('class'));
     }
 
-    public function testTheZoneShowsThePlotterBesideTheChatAndOffersTheBrowsersTools(): void
+    public function testThePlotterFillsTheZoneUnderAChatOfGlassAndTheZoneOffersTheBrowsersTools(): void
     {
         $page = $this->client->request('GET', '/passage');
 
         self::assertResponseIsSuccessful();
-        self::assertCount(1, $page->filter('.passage .passage-plotter'));
-        self::assertCount(1, $page->filter('.passage .crew-chat'));
+        self::assertCount(1, $page->filter('.crew-agent-surface > .passage .passage-plotter'));
+        self::assertCount(0, $page->filter('.passage .crew-chat'));
+        self::assertCount(1, $page->filter('.crew-zone.crew-zone--overlay-right.crew-zone--translucent > .crew-chat-dock .crew-chat'));
         self::assertMatchesRegularExpression('#/frontend_tools-[\w-]+\.js$#', (string) $page->filter('.crew-zone')->attr('data-webmamba--crew-cockpit--zone-frontend-value'));
     }
 

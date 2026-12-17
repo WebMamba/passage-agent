@@ -1,9 +1,9 @@
 # Passage Agent
 
 An ocean-passage navigator for [Crew](https://github.com/WebMamba/crew): it plans a
-Pacific crossing, Panama to Tahiti, with the crew, and draws it on a chart plotter beside
-the chat. It is the first agent package of Crew, ported from the demo of the SymfonyCon
-talk.
+Pacific crossing, Panama to Tahiti, with the crew, and draws it on a chart plotter that
+fills the zone, under a chat of glass that collapses to a bubble. It is the first agent
+package of Crew, ported from the demo of the SymfonyCon talk.
 
 ## What it shows
 

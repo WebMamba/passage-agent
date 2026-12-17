@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WebMamba\PassageAgent\Tests;
 
+use Crew\Chat\CrewChatBundle;
 use Crew\Cockpit\CrewCockpitBundle;
 use Crew\Conversation\CrewConversationBundle;
 use Crew\HarnessBundle\CrewHarnessBundle;
@@ -45,6 +46,7 @@ final class TestKernel extends Kernel
         yield new CrewConversationBundle();
         yield new CrewStateBundle();
         yield new CrewInterruptBundle();
+        yield new CrewChatBundle();
         yield new CrewCockpitBundle();
         yield new PassageAgentBundle();
     }

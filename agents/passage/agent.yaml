@@ -7,4 +7,7 @@ state:
     plan: WebMamba\PassageAgent\Passage\PassagePlan
     theme: WebMamba\PassageAgent\Theme
 template: '@PassageAgent/zone.html.twig'
+chat:
+    position: overlay-right
+    style: translucent
 frontend: '@webmamba/passage-agent/frontend_tools.js'

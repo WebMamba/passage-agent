@@ -28,7 +28,7 @@ _Avoid_: segment, step
 
 **Chart plotter**:
 Passage Agent's agent template: the course to steer, the boat's instruments, the chart
-and the passage plan, beside the chat. A Live Component (`PassageAgent:Plan`) renders it
+and the passage plan, over the whole zone, with the chat floating over it. A Live Component (`PassageAgent:Plan`) renders it
 from the passage plan.
 _Avoid_: panel, dashboard, sidebar
 
